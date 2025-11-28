@@ -15,6 +15,7 @@ export const POST = async (request: Request) => {
   if (process.env.USE_OPENAI === "true") {
     const openai = createOpenAI({
       apiKey: process.env.OPENAI_API_KEY || "",
+      baseURL: process.env.OPENAI_BASE_URL,
     });
 
     model = openai(process.env.MODEL_NAME || "gpt-4.1-mini");
